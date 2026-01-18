@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <h1>Plant Templates</h1>
+      <a href="/logout" class="button outline">Logout</a>
+    </div>
+
+    <div class="grid">
+      {% for plant in plants %}
+        <div class="card {% if plant.enabled %}active{% endif %}">
+          <h3>{{ plant.name }}</h3>
+          <p>Humidity: <b>{{ plant.humidity_level }}%</b></p>
+          <p>Watering: <b>{{ plant.watering_duration }}s</b></p>
+
+          <div style="margin-top:12px; display:flex; gap:8px">
+            {% if plant.enabled %}
+              <button class="button success" disabled>Active</button>
+            {% else %}
+              <a href="/plants/{{ plant.id }}/activate" class="button primary">Use this</a>
+            {% endif %}
+            <a href="/plants/{{ plant.id }}/delete" class="button danger">×</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="add-box" style="margin-top:24px">
+      <h3>Add new template</h3>
+
+      <form method="post" action="/plants/create" style="margin-top:16px">
+        <div class="form-group">
+          <input name="name" placeholder="Plant name" required>
+        </div>
+        <div class="form-group">
+          <input name="humidity" type="number" placeholder="Humidity %" required>
+        </div>
+        <div class="form-group">
+          <input name="duration" type="number" placeholder="Watering seconds" required>
+        </div>
+        <button class="button primary">Save template</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
